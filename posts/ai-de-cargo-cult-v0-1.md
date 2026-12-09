@@ -1,6 +1,7 @@
 ---
 title: "AI de \"cargo cult\" (v0.1)"
 date: 2020-07-30
+image: "/imgs/Sco_Cargo_Cult_800.png"
 categories: 
   - "1-gofai"
   - "2-neural"

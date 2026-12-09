@@ -1,6 +1,7 @@
 ---
 title: "Abstracción (v0.1)"
 date: 2020-07-17
+image: "/imgs/Sco_Abstraction_800.png"
 categories: 
   - "tres-niveles"
 tags: 

@@ -1,6 +1,7 @@
 ---
 title: "El cerebro reptiliano (v0.1)"
 date: 2020-07-19
+image: "/imgs/Sco_Reptilian_Brail_800.png"
 categories: 
   - "3-sabidurai"
 tags: 

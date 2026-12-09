@@ -1,6 +1,7 @@
 ---
 title: "Algoritmos para enemigos (v.01)"
 date: 2020-07-18
+image: "/imgs/Sco_Enemigos800.png"
 categories: 
   - "3-sabidurai"
 tags: 

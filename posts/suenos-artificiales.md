@@ -1,6 +1,7 @@
 ---
 title: "Sueños artificiales (v0.1)"
 date: 2020-07-30
+image: "/imgs/Sco_Dreams_800.png"
 categories: 
   - "3-sabidurai"
 tags: 

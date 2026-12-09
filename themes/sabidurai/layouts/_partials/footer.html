@@ -1,0 +1,25 @@
+<footer class="pie">
+  <div class="envoltura pie__fila">
+    <div class="pie__marca">
+      <a href="{{ "/" | relURL }}" aria-label="sabidurAI, inicio"><img src="{{ "logos/vertical-blanco.svg" | relURL }}" alt="sabidurAI" width="210" height="98"></a>
+      {{- with site.Params.lema }}<p>{{ . }}</p>{{ end }}
+      {{- with site.Params.correo_texto }}<p>{{ . }}</p>{{ end }}
+    </div>
+    {{- range $columna := slice (dict "menu" "estudio" "titulo" "El estudio") (dict "menu" "trabajo" "titulo" "Qué hacemos") (dict "menu" "archivo" "titulo" "Archivo") }}
+    {{- with index site.Menus $columna.menu }}
+    <nav aria-label="{{ $columna.titulo }}">
+      <h2>{{ $columna.titulo }}</h2>
+      <ul>
+        {{- range . }}
+        <li><a href="{{ .URL | relURL }}">{{ .Name }}</a></li>
+        {{- end }}
+      </ul>
+    </nav>
+    {{- end }}
+    {{- end }}
+  </div>
+  <div class="envoltura pie__final">
+    <span>© {{ now.Year }} sabidurAI · {{ site.Params.ciudad | default "Bogotá, Colombia" }}</span>
+    {{- with site.Params.pie_nota }}<span>{{ . }}</span>{{ end }}
+  </div>
+</footer>

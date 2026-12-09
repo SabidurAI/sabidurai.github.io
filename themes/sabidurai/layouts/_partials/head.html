@@ -1,0 +1,32 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('js')</script>
+{{- $base := "" }}{{ with .File }}{{ $base = .ContentBaseName }}{{ end }}
+{{- $titulo := site.Title }}
+{{- if not .IsHome }}{{ $titulo = printf "%s · %s" .Title site.Title }}{{ end }}
+<title>{{ $titulo }}</title>
+{{- $desc := site.Params.descripcion }}
+{{- with .Description }}{{ $desc = . }}{{ else }}{{ if .IsPage }}{{ $desc = .Summary | plainify | htmlUnescape | truncate 160 }}{{ end }}{{ end }}
+<meta name="description" content="{{ $desc }}">
+{{- $canonica := .Permalink }}
+{{- if eq $base "que" }}{{ $canonica = site.Home.Permalink }}{{ end }}
+<link rel="canonical" href="{{ $canonica }}">
+<meta name="theme-color" content="#333F4F">
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }}{{ end }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:url" content="{{ $canonica }}">
+<meta property="og:type" content="{{ if eq .Section "posts" }}article{{ else }}website{{ end }}">
+<meta property="og:locale" content="es_CO">
+{{- with .Params.image }}
+<meta property="og:image" content="{{ partial "imagen-url.html" (dict "ruta" . "absoluta" true) }}">
+{{- end }}
+<link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Text:ital@0;1&family=Work+Sans:ital,wght@0,400;0,500;0,700;1,400;1,500;1,700&display=swap">
+{{- $css := resources.Get "css/main.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+{{- with .OutputFormats.Get "rss" }}
+<link rel="alternate" type="application/rss+xml" href="{{ .RelPermalink }}" title="{{ site.Title }}">
+{{- end }}

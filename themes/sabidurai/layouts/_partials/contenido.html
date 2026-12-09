@@ -1,0 +1,5 @@
+{{- /* Contenido de la página sin los códigos cortos que dejó WordPress
+       ([visual_portfolio], [woocommerce_...]). Devuelve una cadena: usar con safeHTML. */ -}}
+{{- $c := string .Content -}}
+{{- $c = replaceRE `<p>\[(visual_portfolio|woocommerce_[a-z_]+)[^\]]*\]</p>\s*` "" $c -}}
+{{- return $c -}}

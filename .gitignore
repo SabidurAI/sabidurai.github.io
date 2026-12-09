@@ -1,0 +1,11 @@
+# Hugo
+public/
+resources/_gen/
+.hugo_build.lock
+# macOS
+.DS_Store
+# No se publican
+_originales*/
+LEAME*
+# Originales grandes (2048 px): se quedan en Dropbox, no se suben
+imgs/to resize/

@@ -1,6 +1,7 @@
 ---
 title: "El trabajo apoyado por la tecnología (v0.1)"
 date: 2020-07-18
+image: "/imgs/Sco_W_800.png"
 categories: 
   - "3-sabidurai"
 tags: 

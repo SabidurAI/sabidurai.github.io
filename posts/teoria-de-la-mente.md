@@ -1,6 +1,7 @@
 ---
 title: "Teoría de la mente (v0.1)"
 date: 2020-07-15
+image: "/imgs/Sco_Impronta_800.png"
 categories: 
   - "3-sabidurai"
 tags: 

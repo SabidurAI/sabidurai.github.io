@@ -1,6 +1,7 @@
 ---
 title: "El primer nivel (v0.1)"
 date: 2020-07-19
+image: "/imgs/Sco_Nivel_1_800.png"
 categories: 
   - "1-gofai"
 tags: 

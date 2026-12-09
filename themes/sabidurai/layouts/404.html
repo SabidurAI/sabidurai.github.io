@@ -1,0 +1,12 @@
+{{ define "main" }}
+<section class="pagina error">
+  <div class="envoltura">
+    <img src="{{ "logos/simbolo-azul.svg" | relURL }}" alt="" width="144" height="229">
+    <p class="antetitulo">Error 404</p>
+    <h1>Esta página no existe</h1>
+    <div class="prosa">
+      <p>Puede que la dirección haya cambiado cuando el sitio dejó WordPress. Pruebe desde el <a href="{{ "/" | relURL }}">inicio</a>, los <a href="{{ "ideas/" | relURL }}">proyectos</a> o <a href="{{ "entradas/" | relURL }}">todas las entradas</a>.</p>
+    </div>
+  </div>
+</section>
+{{ end }}

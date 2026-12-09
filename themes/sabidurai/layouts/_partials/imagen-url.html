@@ -1,0 +1,11 @@
+{{- /* Dirección de una imagen del sitio. Recibe la ruta ("/imgs/x.png") o un dict con "ruta" y "absoluta".
+       Quita el dominio si viene completo y respeta el baseURL. Las imágenes de otros sitios no se tocan. */ -}}
+{{- $ruta := . -}}
+{{- $absoluta := false -}}
+{{- if reflect.IsMap . }}{{ $ruta = .ruta }}{{ $absoluta = .absoluta }}{{ end -}}
+{{- $url := replaceRE `^https?://(www\.)?sabidurai\.co` "" $ruta -}}
+{{- if not (hasPrefix $url "http") -}}
+  {{- $url = strings.TrimPrefix "/" $url -}}
+  {{- if $absoluta }}{{ $url = $url | absURL }}{{ else }}{{ $url = $url | relURL }}{{ end -}}
+{{- end -}}
+{{- return $url -}}

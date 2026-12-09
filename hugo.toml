@@ -1,0 +1,204 @@
+# Configuración del sitio sabidurAI (Hugo). El tema está en themes/sabidurai.
+baseURL = 'https://sabidurai.co/'
+title = 'sabidurAI'
+theme = 'sabidurai'
+locale = 'es-co'
+defaultContentLanguage = 'es'
+timeZone = 'America/Bogota'
+capitalizeListTitles = false
+enableRobotsTXT = true
+summaryLength = 40
+
+# El contenido se queda en sus carpetas actuales: pages/, posts/ y portfolio/.
+# "_originales ..." y los LEAME no se publican porque no se montan aquí.
+[module]
+  [module.hugoVersion]
+    min = '0.158.0'
+  [[module.mounts]]
+    source = 'pages'
+    target = 'content/pages'
+  [[module.mounts]]
+    source = 'posts'
+    target = 'content/posts'
+  [[module.mounts]]
+    source = 'portfolio'
+    target = 'content/portfolio'
+  # Imágenes: la carpeta imgs/ se publica en /imgs/ (p. ej. /imgs/Sco_Winter.jpg)
+  [[module.mounts]]
+    source = 'imgs'
+    target = 'static/imgs'
+    files = ['! to resize/**', '! **/.DS_Store']
+  [[module.mounts]]
+    source = 'static'
+    target = 'static'
+
+# Las mismas direcciones que tenía WordPress
+[permalinks]
+  [permalinks.page]
+    posts = '/:year/:month/:day/:contentbasename/'
+    pages = '/:contentbasename/'
+    portfolio = '/portfolio/:contentbasename/'
+
+[taxonomies]
+  tag = 'tags'
+  category = 'categories'
+
+[markup.goldmark.renderer]
+  # Algunas entradas traen HTML propio (p. ej. un formulario de Google en un iframe)
+  unsafe = true
+
+# ---------------------------------------------------------------- Menús
+[menus]
+  [[menus.principal]]
+    name = 'Talleres'
+    url = '/talleres/'
+    weight = 10
+  [[menus.principal]]
+    name = 'Asesoría'
+    url = '/asesoria/'
+    weight = 20
+  [[menus.principal]]
+    name = 'Proyectos'
+    identifier = 'proyectos'
+    url = '/ideas/'
+    weight = 30
+  [[menus.principal]]
+    name = 'Cómo trabajamos'
+    url = '/como-trabajamos/'
+    weight = 40
+  [[menus.principal]]
+    name = 'Participar'
+    url = '/participar/'
+    weight = 50
+
+  [[menus.estudio]]
+    name = 'Qué es sabidurAI'
+    url = '/'
+    weight = 10
+  [[menus.estudio]]
+    name = 'Quiénes'
+    url = '/quienes/'
+    weight = 20
+  [[menus.estudio]]
+    name = 'Dónde'
+    url = '/donde/'
+    weight = 30
+  [[menus.estudio]]
+    name = 'Cómo trabajamos'
+    url = '/como-trabajamos/'
+    weight = 40
+
+  [[menus.trabajo]]
+    name = 'Talleres'
+    url = '/talleres/'
+    weight = 10
+  [[menus.trabajo]]
+    name = 'Asesoría'
+    url = '/asesoria/'
+    weight = 20
+  [[menus.trabajo]]
+    name = 'Proyectos'
+    url = '/ideas/'
+    weight = 30
+  [[menus.trabajo]]
+    name = 'Participar'
+    url = '/participar/'
+    weight = 40
+
+  [[menus.archivo]]
+    name = 'La casa'
+    url = '/la-casa/'
+    weight = 10
+  [[menus.archivo]]
+    name = 'Las nubes'
+    url = '/las-nubes/'
+    weight = 20
+  [[menus.archivo]]
+    name = 'El laboratorio'
+    url = '/slothworks/'
+    weight = 30
+  [[menus.archivo]]
+    name = 'Todas las entradas'
+    url = '/entradas/'
+    weight = 40
+
+# ---------------------------------------------------------------- Textos del tema
+[params]
+  dominio = 'https://sabidurai.co'
+  descripcion = 'sabidurAI es un estudio que le da vida a proyectos: talleres, asesoría y proyectos propios desde Bogotá, para América Latina.'
+  lema = 'Un estudio que le da vida a proyectos. Talleres, asesoría y proyectos propios, en español y en inglés, para América Latina.'
+  correo_texto = 'sabiduraico(arroba)gmail.com'
+  ciudad = 'Bogotá, Colombia'
+  aviso_archivo = 'Este texto es del archivo de reflexiones de 2020 y 2021. Hoy sabidurAI es un estudio que le da vida a proyectos: vea [qué hacemos](/).'
+
+  # Antetítulo (la línea pequeña sobre el título) por página, según el nombre del archivo
+  [params.antetitulos]
+    talleres = 'Qué hacemos'
+    asesoria = 'Qué hacemos'
+    como-trabajamos = 'Método'
+    participar = 'Sumarse'
+    ideas = 'sabidurAI'
+    quienes = 'El estudio'
+    donde = 'El estudio'
+    la-casa = 'Archivo'
+    las-nubes = 'Archivo'
+    slothworks = 'Archivo'
+    entradas = 'Archivo'
+
+  # Páginas que muestran una lista de entradas (reemplaza [visual_portfolio] de WordPress).
+  # Nombre del archivo = etiqueta de las entradas; "*" = todas.
+  [params.listados]
+    la-casa = 'la-casa'
+    las-nubes = 'las-nubes'
+    slothworks = 'slothworks'
+    entradas = '*'
+
+  # Direcciones viejas que aparecen en el contenido -> dirección actual.
+  # Los enlaces internos se corrigen solos; static/ tiene la redirección para enlaces externos.
+  [params.redirecciones]
+    '/quien/' = '/quienes/'
+    '/las_nubes/' = '/las-nubes/'
+    '/2020/07/17/awe/' = '/2020/07/18/awe/'
+    '/2020/07/17/awe-v0-1/' = '/2020/07/18/awe/'
+
+  # Nombres legibles de etiquetas y categorías
+  [params.etiquetas]
+    la-casa = 'La casa'
+    las-nubes = 'Las nubes'
+    slothworks = 'El laboratorio'
+    proyectos = 'Proyectos'
+    '1-gofai' = 'GOFAI'
+    '2-neural' = 'Redes neuronales'
+    '3-sabidurai' = 'sabidurAI'
+    tres-niveles = 'Los tres niveles'
+
+  # Portada
+  [params.portada]
+    pagina = 'que'
+    antetitulo = 'Estudio · Bogotá'
+    titulo = 'Un estudio que le da vida a *proyectos*.'
+    texto = 'Tomamos una idea que vale la pena, la convertimos en un plan que se puede ejecutar y la acompañamos hasta que alguien la financie o hasta que se sostenga sola.'
+    proyectos = ['maya-airways', 'umo-lab', 'consultorio-ia', 'bosque-de-micromovilidad']
+    [[params.portada.botones]]
+      texto = 'Ver los talleres'
+      url = '/talleres/'
+      estilo = 'claro'
+    [[params.portada.botones]]
+      texto = 'Conocer los proyectos'
+      url = '/ideas/'
+    [[params.portada.archivo]]
+      titulo = 'La casa'
+      url = '/la-casa/'
+      texto = 'Política pública, gobernanza y ética de la inteligencia artificial.'
+    [[params.portada.archivo]]
+      titulo = 'Las nubes'
+      url = '/las-nubes/'
+      texto = 'Reflexiones conceptuales, todavía en borrador.'
+    [[params.portada.archivo]]
+      titulo = 'El laboratorio'
+      url = '/slothworks/'
+      texto = 'Las primeras ideas de sabidurAI, de 2020 y 2021.'
+    [params.portada.llamado]
+      texto = '¿Quiere apoyar, financiar o sumarse a un proyecto?'
+      boton = 'Formas de participar'
+      url = '/participar/'

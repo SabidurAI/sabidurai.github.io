@@ -1,6 +1,7 @@
 ---
 title: "El segundo nivel (v0.1)"
 date: 2020-07-18
+image: "/imgs/Sco_Here_800.png"
 categories: 
   - "2-neural"
 tags: 

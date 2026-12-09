@@ -1,0 +1,13 @@
+<li>
+  <article class="tarjeta">
+    {{- with .Params.image }}
+    <img class="tarjeta__imagen" src="{{ partial "imagen-url.html" . }}" alt="" width="72" height="72" loading="lazy">
+    {{- end }}
+    {{- if eq .Section "posts" }}
+    <p class="tarjeta__fecha"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time></p>
+    {{- end }}
+    <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+    <p>{{ partial "resumen.html" . }}</p>
+    <span class="tarjeta__pie">{{ if eq .Section "portfolio" }}Conocer el proyecto{{ else }}Leer{{ end }}</span>
+  </article>
+</li>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale | default "es" }}">
+<head>
+  {{- partial "head.html" . }}
+</head>
+<body class="{{ if .IsHome }}es-portada{{ else }}es-{{ .Kind }} seccion-{{ .Section }}{{ end }}">
+  <a class="salto" href="#contenido">Saltar al contenido</a>
+  {{ partial "header.html" . }}
+  <main id="contenido">
+    {{- block "main" . }}{{ end }}
+  </main>
+  {{ partial "footer.html" . }}
+  <script>
+    (function () {
+      var b = document.querySelector('.menu-boton'), n = document.getElementById('navegacion');
+      if (!b || !n) return;
+      b.addEventListener('click', function () {
+        var abierto = n.classList.toggle('abierta');
+        b.setAttribute('aria-expanded', abierto ? 'true' : 'false');
+      });
+    })();
+  </script>
+</body>
+</html>

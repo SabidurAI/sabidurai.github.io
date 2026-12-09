@@ -1,6 +1,7 @@
 ---
 title: "Los problemas según Marcus y Davis (v0.1)"
 date: 2020-07-19
+image: "/imgs/Sco_Rebooting_Ai800.png"
 categories: 
   - "2-neural"
 tags: 

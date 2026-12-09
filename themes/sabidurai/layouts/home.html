@@ -1,0 +1,86 @@
+{{ define "main" }}
+{{- $p := site.Params.portada }}
+
+{{- /* 1. Portada: fondo azul, logo blanco (opción 2 del manual) y el símbolo en rojo como único punto de luz */}}
+<section class="portada">
+  <div class="envoltura portada__fila">
+    <div>
+      {{- with $p.antetitulo }}<p class="antetitulo">{{ . }}</p>{{ end }}
+      <h1 class="portada__titulo">{{ $p.titulo | default site.Title | markdownify }}</h1>
+      {{- with $p.texto }}<p class="portada__texto">{{ . | markdownify }}</p>{{ end }}
+      {{- with $p.botones }}
+      <div class="botones">
+        {{- range . }}
+        <a class="boton{{ with .estilo }} boton--{{ . }}{{ end }}" href="{{ .url | relURL }}">{{ .texto }}</a>
+        {{- end }}
+      </div>
+      {{- end }}
+    </div>
+    <img class="portada__simbolo" src="{{ "logos/simbolo.svg" | relURL }}" alt="" width="230" height="366">
+  </div>
+</section>
+
+{{- /* 2. Qué es sabidurAI: el texto de pages/que.md, sin su título */}}
+{{- with site.GetPage (printf "/pages/%s" ($p.pagina | default "que")) }}
+<section class="seccion">
+  <div class="envoltura portada-texto">
+    <p class="antetitulo">{{ $p.antetitulo_texto | default "Qué es sabidurAI" }}</p>
+    <div class="prosa prosa--entrada">
+      {{ partial "contenido.html" . | replaceRE `^\s*<h1[^>]*>.*?</h1>\s*` "" | safeHTML }}
+    </div>
+  </div>
+</section>
+{{- end }}
+
+{{- /* 3. Proyectos (orden de params.portada.proyectos; si no hay, todos) */}}
+{{- $proyectos := slice }}
+{{- range $p.proyectos }}{{ with site.GetPage (printf "/portfolio/%s" .) }}{{ $proyectos = $proyectos | append . }}{{ end }}{{ end }}
+{{- if not $proyectos }}{{ $proyectos = where site.RegularPages "Section" "portfolio" }}{{ end }}
+{{- with $proyectos }}
+<section class="seccion seccion--gris">
+  <div class="envoltura">
+    <div class="seccion__cabeza">
+      <div>
+        <p class="antetitulo">Proyectos propios</p>
+        <h2>{{ $p.titulo_proyectos | default "Lo que estamos haciendo crecer" }}</h2>
+      </div>
+      <a href="{{ "ideas/" | relURL }}">Ver todos los proyectos</a>
+    </div>
+    <ul class="tarjetas">{{ range . }}{{ partial "tarjeta.html" . }}{{ end }}</ul>
+  </div>
+</section>
+{{- end }}
+
+{{- /* 4. El archivo: la casa, las nubes y el laboratorio */}}
+{{- with $p.archivo }}
+<section class="seccion">
+  <div class="envoltura">
+    <div class="seccion__cabeza">
+      <div>
+        <p class="antetitulo">Desde 2020</p>
+        <h2>{{ $p.titulo_archivo | default "El archivo de reflexiones" }}</h2>
+      </div>
+      <a href="{{ "entradas/" | relURL }}">Todas las entradas</a>
+    </div>
+    <div class="lugares">
+      {{- range . }}
+      <div class="lugar">
+        <h3><a href="{{ .url | relURL }}">{{ .titulo }}</a></h3>
+        <p>{{ .texto }}</p>
+      </div>
+      {{- end }}
+    </div>
+  </div>
+</section>
+{{- end }}
+
+{{- /* 5. Llamado final */}}
+{{- with $p.llamado }}
+<section class="llamado">
+  <div class="envoltura">
+    <p>{{ .texto }}</p>
+    <a class="boton" href="{{ .url | relURL }}">{{ .boton }}</a>
+  </div>
+</section>
+{{- end }}
+{{ end }}

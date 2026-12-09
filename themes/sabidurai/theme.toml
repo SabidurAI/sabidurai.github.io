@@ -1,0 +1,4 @@
+name = "sabidurAI"
+license = "Todos los derechos reservados"
+description = "Tema de Hugo con la identidad de marca de sabidurAI"
+min_version = "0.146.0"

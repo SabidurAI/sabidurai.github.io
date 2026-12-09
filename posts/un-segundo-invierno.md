@@ -1,6 +1,7 @@
 ---
 title: "Un segundo invierno? (v0.1)"
 date: 2020-07-30
+image: "/imgs/Sco_Winter.jpg"
 categories: 
   - "2-neural"
 tags: 

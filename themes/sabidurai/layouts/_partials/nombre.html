@@ -1,0 +1,5 @@
+{{- /* Nombre legible de una etiqueta o categoría (ver params.etiquetas). Recibe la página del término. */ -}}
+{{- $n := .Title -}}
+{{- $t := .Data.Term -}}
+{{- with site.Params.etiquetas }}{{ with index . $t }}{{ $n = . }}{{ end }}{{ end -}}
+{{- return $n -}}

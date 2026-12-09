@@ -1,6 +1,7 @@
 ---
 title: "Twitter de enemigos"
 date: 2021-02-01
+image: "/imgs/Sco_Enemigos800.png"
 categories: 
   - "proyectos"
 tags: 

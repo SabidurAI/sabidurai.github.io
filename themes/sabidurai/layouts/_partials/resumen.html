@@ -1,0 +1,3 @@
+{{- $r := .Description -}}
+{{- if not $r }}{{ $r = .Summary | plainify | htmlUnescape }}{{ end -}}
+{{- return ($r | truncate 180) -}}

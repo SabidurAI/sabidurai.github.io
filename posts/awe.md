@@ -1,6 +1,7 @@
 ---
 title: "awe (v0.1)"
 date: 2020-07-18
+image: "/imgs/Sco_Awe_800.png"
 categories: 
   - "3-sabidurai"
 tags: 

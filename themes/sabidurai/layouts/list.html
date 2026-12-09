@@ -1,0 +1,38 @@
+{{ define "main" }}
+<section class="pagina">
+  <div class="envoltura">
+    <header class="pagina__cabeza">
+      {{- if eq .Kind "term" }}
+      <p class="antetitulo"><a href="{{ "entradas/" | relURL }}">Archivo de reflexiones</a></p>
+      <h1>{{ partial "nombre.html" . }}</h1>
+      {{- else if eq .Kind "taxonomy" }}
+      <p class="antetitulo"><a href="{{ "entradas/" | relURL }}">Archivo de reflexiones</a></p>
+      <h1>{{ if eq .Data.Plural "tags" }}Etiquetas{{ else }}Categorías{{ end }}</h1>
+      {{- else if eq .Section "portfolio" }}
+      <p class="antetitulo">sabidurAI</p>
+      <h1>Proyectos</h1>
+      {{- else if eq .Section "posts" }}
+      <p class="antetitulo">Archivo de reflexiones</p>
+      <h1>Todas las entradas</h1>
+      {{- else }}
+      <p class="antetitulo">sabidurAI</p>
+      <h1>Páginas</h1>
+      {{- end }}
+    </header>
+
+    {{- if eq .Kind "taxonomy" }}
+    <ul class="etiquetas">
+      {{- range .Pages.ByTitle }}<li><a href="{{ .RelPermalink }}">{{ partial "nombre.html" . }} ({{ len .Pages }})</a></li>{{ end }}
+    </ul>
+    {{- else if eq .Section "portfolio" }}
+    <ul class="tarjetas">{{ range .Pages }}{{ partial "tarjeta.html" . }}{{ end }}</ul>
+    {{- else if eq .Section "pages" }}
+    <div class="listado"><ul>
+      {{- range .Pages.ByTitle }}<li><a href="{{ .RelPermalink }}"><strong>{{ .Title }}</strong></a></li>{{ end }}
+    </ul></div>
+    {{- else }}
+    {{ partial "listado.html" .Pages }}
+    {{- end }}
+  </div>
+</section>
+{{ end }}

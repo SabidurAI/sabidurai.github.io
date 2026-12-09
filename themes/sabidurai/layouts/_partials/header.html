@@ -1,0 +1,20 @@
+{{- $oscura := .IsHome }}
+{{- $actual := . }}
+<header class="cabecera{{ if $oscura }} cabecera--oscura{{ end }}">
+  <div class="envoltura cabecera__fila">
+    <a class="marca" href="{{ "/" | relURL }}" aria-label="sabidurAI, inicio">
+      <img src="{{ (cond $oscura "logos/horizontal-blanco.svg" "logos/horizontal.svg") | relURL }}" alt="sabidurAI" width="300" height="54">
+    </a>
+    <button class="menu-boton" type="button" aria-expanded="false" aria-controls="navegacion"><span class="visualmente-oculto">Menú</span><svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M0 1h20M0 7h20M0 13h20" stroke="currentColor" stroke-width="2"/></svg></button>
+    <nav class="navegacion" id="navegacion" aria-label="Principal">
+      <ul>
+        {{- range site.Menus.principal }}
+        {{- $url := .URL | relURL }}
+        {{- $esActual := eq $actual.RelPermalink $url }}
+        {{- if and (eq .Identifier "proyectos") (eq $actual.Section "portfolio") }}{{ $esActual = true }}{{ end }}
+        <li><a href="{{ $url }}"{{ if $esActual }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+        {{- end }}
+      </ul>
+    </nav>
+  </div>
+</header>

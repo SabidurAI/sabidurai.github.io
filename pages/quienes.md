@@ -1,10 +1,15 @@
 ---
 title: "Quiénes"
 date: 2020-03-17
+lastmod: 2026-11-15
 ---
 
-Esto lo creó [Carlos Felipe Pardo](https://www.linkedin.com/in/carlosfpardo), quien ha tenido interés en el tema de inteligencia artificial y su relación con neurología, ciudades y trabajo. Su trabajo ha tenido relación tangencial con inteligencia artificial a través del desarrollo de herramientas para monitorear y operar movilidad disruptiva.
+![](/imgs/Sco_Quien_800.png)
 
-Mientras comprendemos el contexto de inteligencia artificial en América Latina y los temas en que más se necesita trabajar, sabidurAI ha funcionado como un grupo de discusión informal con otras personas y organizaciones, y tiene una meta de implementar proyectos en coordinación con otras iniciativas como [datasketch](https://www.datasketch.co/),  [fAIrLAC](https://fairlac.iadb.org/es) del BID, [empatía](https://empatia.la/), [Linterna Verde](https://linternaverde.co/), [Karisma](https://web.karisma.org.co/), [ILDA](https://idatosabiertos.org/), e internacionalmente con organizaciones como [AIforgood](https://ai4good.org/), [AI Now Institute](https://ainowinstitute.org/), [Future of Humanity Institute](https://www.fhi.ox.ac.uk/), el [Observatorio de Política de AI de OECD](https://oecd.ai/), etc.
+sabidurAI fue creada por [Carlos Felipe Pardo](https://www.linkedin.com/in/carlosfpardo), quien ha trabajado durante más de veinte años en movilidad urbana, política pública y tecnología, con proyectos en América Latina, África, Asia y Estados Unidos. Ha escrito y coordinado publicaciones internacionales sobre vehículos eléctricos de dos y tres ruedas y sobre nuevas formas de movilidad, y ha diseñado y dictado cursos y talleres sobre transporte sostenible en decenas de ciudades. Fundó [maya airways](https://sabidurai.co/portfolio/maya-airways/), uno de los [proyectos](https://sabidurai.co/ideas/) de este estudio.
 
-Si usted está acá, es probable que pueda ayudar de alguna manera. Queremos entrar en contacto con personas e instituciones que tengan conocimiento de ciencia de datos, filosofía, sociología, comunicación y diseño, y en realidad cualquier profesión desde la cual sienta que pueda ayudar a mejorar el [conocimiento que vamos produciendo](https://sabidurai.co/la-casa/), realizar las [ideas](https://sabidurai.co/slothworks/) o responder a los [posts](https://sabidurai.co/las_nubes/) que publicamos. Si quiere entrar en contacto, escriba a sabiduraico(arroba)gmail.com
+Alrededor hay un grupo pequeño de personas que se suman según el proyecto: diseño, apoyo a la gestión, desarrollo de tecnología y facilitación. Preferimos equipos pequeños y armados a la medida de cada trabajo. En [cómo trabajamos](https://sabidurai.co/como-trabajamos/) explicamos el método.
+
+En sus primeros años sabidurAI funcionó como un grupo de discusión informal sobre inteligencia artificial en América Latina, en conversación con iniciativas como [datasketch](https://www.datasketch.co/), [fAIrLAC](https://fairlac.iadb.org/es) del BID, [Linterna Verde](https://linternaverde.co/), [Karisma](https://web.karisma.org.co/) e [ILDA](https://idatosabiertos.org/). Lo que se escribió entonces está en [la casa](https://sabidurai.co/la-casa/) y en [las nubes](https://sabidurai.co/las-nubes/).
+
+Si usted está acá, es probable que pueda ayudar de alguna manera: con un problema que necesita un taller, con una idea que quiere volver proyecto, con conocimiento sobre alguno de los temas o con recursos para que un proyecto crezca. En [participar](https://sabidurai.co/participar/) están las formas de hacerlo. Para escribirnos: sabiduraico(arroba)gmail.com

@@ -1,0 +1,81 @@
+{{ define "main" }}
+{{- $base := "" }}{{ with .File }}{{ $base = .ContentBaseName }}{{ end }}
+{{- $esEntrada := eq .Section "posts" }}
+{{- $esProyecto := eq .Section "portfolio" }}
+{{- $contenido := partial "contenido.html" . }}
+<article class="pagina">
+  <div class="envoltura">
+    <header class="pagina__cabeza{{ with .Params.image }} pagina__cabeza--imagen{{ end }}">
+      <div>
+      {{- if $esEntrada }}
+      <p class="antetitulo"><a href="{{ "entradas/" | relURL }}">Archivo de reflexiones</a></p>
+      {{- else if $esProyecto }}
+      <p class="antetitulo"><a href="{{ "ideas/" | relURL }}">Proyecto</a></p>
+      {{- else }}
+      {{- $ante := "sabidurAI" }}
+      {{- with site.Params.antetitulos }}{{ with index . $base }}{{ $ante = . }}{{ end }}{{ end }}
+      <p class="antetitulo">{{ $ante }}</p>
+      {{- end }}
+      <h1>{{ .Title }}</h1>
+      {{- if $esEntrada }}
+      <p class="pagina__meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time> · {{ .ReadingTime }} min de lectura</p>
+      {{- end }}
+      </div>
+      {{- with .Params.image }}
+      <img class="pagina__imagen" src="{{ partial "imagen-url.html" . }}" alt="" width="220" height="220">
+      {{- end }}
+    </header>
+
+    {{- if and $esEntrada (lt .Date.Year 2024) }}
+    {{- with site.Params.aviso_archivo }}
+    <p class="aviso-archivo">{{ . | markdownify }}</p>
+    {{- end }}
+    {{- end }}
+
+    <div class="prosa{{ if not $esEntrada }} prosa--entrada{{ end }}{{ if strings.Contains $contenido "<table" }} prosa--ancha{{ end }}">
+      {{ $contenido | safeHTML }}
+    </div>
+
+    {{- /* Listados que reemplazan los bloques de WordPress (params.listados) */}}
+    {{- with site.Params.listados }}
+    {{- with index . $base }}
+    {{- $entradas := where site.RegularPages "Section" "posts" }}
+    {{- if ne . "*" }}{{ $entradas = where $entradas "Params.tags" "intersect" (slice .) }}{{ end }}
+    {{- with $entradas }}{{ partial "listado.html" . }}{{ end }}
+    {{- end }}
+    {{- end }}
+
+    {{- if $esEntrada }}
+    {{- with .GetTerms "tags" }}
+    <ul class="etiquetas" aria-label="Etiquetas">
+      {{- range . }}<li><a href="{{ .RelPermalink }}">{{ partial "nombre.html" . }}</a></li>{{ end }}
+    </ul>
+    {{- end }}
+    {{- $todas := (where site.RegularPages "Section" "posts").ByDate }}
+    {{- $i := -1 }}
+    {{- range $k, $p := $todas }}{{ if eq $p.RelPermalink $.RelPermalink }}{{ $i = $k }}{{ end }}{{ end }}
+    {{- $ant := false }}{{ $sig := false }}
+    {{- if gt $i 0 }}{{ $ant = index $todas (sub $i 1) }}{{ end }}
+    {{- if and (ge $i 0) (lt $i (sub (len $todas) 1)) }}{{ $sig = index $todas (add $i 1) }}{{ end }}
+    {{- if or $ant $sig }}
+    <nav class="anterior-siguiente" aria-label="Más entradas">
+      {{- with $ant }}<a class="anterior" href="{{ .RelPermalink }}"><span>← Anterior</span><strong>{{ .Title }}</strong></a>{{ end }}
+      {{- with $sig }}<a class="siguiente" href="{{ .RelPermalink }}"><span>Siguiente →</span><strong>{{ .Title }}</strong></a>{{ end }}
+    </nav>
+    {{- end }}
+    {{- end }}
+  </div>
+</article>
+
+{{- if $esProyecto }}
+{{- $otros := where (where site.RegularPages "Section" "portfolio") "RelPermalink" "ne" .RelPermalink }}
+{{- with $otros }}
+<section class="seccion seccion--gris">
+  <div class="envoltura">
+    <div class="seccion__cabeza"><h2>Otros proyectos</h2><a href="{{ "ideas/" | relURL }}">Todos los proyectos</a></div>
+    <ul class="tarjetas">{{ range . }}{{ partial "tarjeta.html" . }}{{ end }}</ul>
+  </div>
+</section>
+{{- end }}
+{{- end }}
+{{ end }}

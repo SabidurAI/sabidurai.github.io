@@ -1,0 +1,3 @@
+{{- /* Imágenes dentro del texto: rutas del sitio relativas al baseURL, carga diferida. */ -}}
+<img src="{{ partial "imagen-url.html" .Destination }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }} loading="lazy">
+{{- /* */ -}}

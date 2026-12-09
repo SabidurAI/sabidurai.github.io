@@ -1,0 +1,11 @@
+{{- /* Lista de entradas agrupadas por año. Recibe una colección de páginas. */ -}}
+<div class="listado listado--miniaturas">
+  {{- range .GroupByDate "2006" }}
+  <h2>{{ .Key }}</h2>
+  <ul>
+    {{- range .Pages }}
+    <li><a href="{{ .RelPermalink }}"><span class="listado__miniatura">{{ with .Params.image }}<img src="{{ partial "imagen-url.html" . }}" alt="" width="48" height="48" loading="lazy">{{ end }}</span><strong>{{ .Title }}</strong><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format "2 Jan" }}</time></a></li>
+    {{- end }}
+  </ul>
+  {{- end }}
+</div>

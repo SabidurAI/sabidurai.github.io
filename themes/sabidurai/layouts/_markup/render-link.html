@@ -1,0 +1,17 @@
+{{- /* Los enlaces del contenido apuntan a https://sabidurai.co/...; se vuelven relativos
+       para que el sitio funcione en cualquier dominio y en vista previa local.
+       Las direcciones viejas de WordPress se corrigen con params.redirecciones. */ -}}
+{{- $u := .Destination -}}
+{{- $dominio := site.Params.dominio | default "https://sabidurai.co" -}}
+{{- $externo := false -}}
+{{- if or (hasPrefix $u $dominio) (hasPrefix $u (replace $dominio "https://" "http://")) -}}
+  {{- $u = replaceRE `^https?://[^/]+` "" $u -}}
+  {{- if eq $u "" }}{{ $u = "/" }}{{ end -}}
+  {{- $ruta := index (split $u "#") 0 -}}
+  {{- with site.Params.redirecciones }}{{ with index . $ruta }}{{ $u = replace $u $ruta . }}{{ end }}{{ end -}}
+  {{- $u = $u | relURL -}}
+{{- else if hasPrefix $u "http" -}}
+  {{- $externo = true -}}
+{{- end -}}
+<a href="{{ $u | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $externo }} rel="noopener"{{ end }}>{{ .Text }}</a>
+{{- /* sin salto de línea al final */ -}}
